@@ -16,6 +16,7 @@
         '"': "&quot;",
         "'": "&#39;"
     }[char]));
+    const illustration = () => `<div class="product-illustration" aria-hidden="true"><span class="product-shadow"></span><span class="product-stems"><i><b></b><b></b></i><i><b></b><b></b></i><i><b></b><b></b></i></span><span class="product-vessel"></span><span class="product-fruits"><i></i><i></i><i></i><i></i></span><span class="product-garnish"></span></div>`;
     function highlighted(text, term) {
         const escaped = escapeHtml(text);
         if (!term) return escaped;
@@ -40,7 +41,7 @@
           case "name":
             items.sort((a, b) => a.name.localeCompare(b.name));
         }
-        grid.innerHTML = items.map(p => `<article class="catalog-card"><div class="product-art ${p.art}">${p.badge ? `<span class="product-badge">${escapeHtml(p.badge)}</span>` : ""}<button class="wish-button ${wishes.includes(p.id) ? "is-wished" : ""}" type="button" data-wish="${p.id}" aria-label="${wishes.includes(p.id) ? "Remove from" : "Add to"} wishlist">${wishes.includes(p.id) ? "♥" : "♡"}</button></div><div class="catalog-info"><div class="catalog-meta"><span>${escapeHtml(p.category)}</span><b>★ ${p.rating.toFixed(1)}</b></div><h2>${highlighted(p.name, term)}</h2><p>${highlighted(p.description, term)}</p><div class="catalog-bottom"><strong>${money(p.price)}</strong><div><button type="button" class="view-button" data-view="${p.id}">View</button><button type="button" class="add-button" data-add="${p.id}">Add</button></div></div></div></article>`).join("");
+        grid.innerHTML = items.map(p => `<article class="catalog-card"><div class="product-art ${p.art}">${p.badge ? `<span class="product-badge">${escapeHtml(p.badge)}</span>` : ""}<button class="wish-button ${wishes.includes(p.id) ? "is-wished" : ""}" type="button" data-wish="${p.id}" aria-label="${wishes.includes(p.id) ? "Remove from" : "Add to"} wishlist">${wishes.includes(p.id) ? "♥" : "♡"}</button>${illustration()}</div><div class="catalog-info"><div class="catalog-meta"><span>${escapeHtml(p.category)}</span><b>★ ${p.rating.toFixed(1)}</b></div><h2>${highlighted(p.name, term)}</h2><p>${highlighted(p.description, term)}</p><div class="catalog-bottom"><strong>${money(p.price)}</strong><div><button type="button" class="view-button" data-view="${p.id}">View</button><button type="button" class="add-button" data-add="${p.id}">Add</button></div></div></div></article>`).join("");
         document.querySelector(".result-count").textContent = `${items.length} of ${catalog.length} pieces`;
         document.querySelector(".empty-state").hidden = items.length > 0;
         document.querySelector(".wishlist-count").textContent = wishes.length;
@@ -90,6 +91,7 @@
         quantity = 1;
         const dialog = document.querySelector(".quick-view"), wished = wishlist().includes(id);
         dialog.querySelector(".quick-image").className = `quick-image product-art ${activeProduct.art}`;
+        dialog.querySelector(".quick-image").innerHTML = illustration();
         dialog.querySelector(".quick-category").textContent = activeProduct.category;
         dialog.querySelector(".quick-rating").textContent = `★ ${activeProduct.rating.toFixed(1)}`;
         dialog.querySelector("#quick-title").textContent = activeProduct.name;
