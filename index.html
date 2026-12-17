@@ -5,7 +5,19 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f8f8f6">
   <title>Citra &amp; Co. — Sunlit Objects &amp; Elements</title>
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <style type="text/tailwindcss">
+    @theme {
+      --color-citrus: #f39443;
+      --color-mist: #eaf1ee;
+      --color-sand: #f4f2ee;
+      --color-ink: #292825;
+      --font-serif: 'Playfair Display', Georgia, serif;
+      --font-sans: 'DM Sans', Arial, sans-serif;
+    }
+  </style>
   <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
 </head>
 <body>
   <div class="page-frame" id="top">
@@ -15,18 +27,19 @@
           <span class="brand-mark">C&amp;</span>
           <span class="brand-name">CITRA<br><small>&amp; CO.</small></span>
         </a>
-        <nav class="main-nav" aria-label="Main navigation">
-          <a class="active" href="#top">Home</a>
-          <a href="#shop">Shop</a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-label="Open menu">☰</button>
+        <nav class="main-nav" id="main-nav" aria-label="Main navigation">
+          <a class="active" href="index.html">Home</a>
+          <a href="shop.html">Shop</a>
           <a href="#collections">Collections</a>
           <a href="#journal">Journal</a>
-          <a href="#studio">Studio</a>
+          <a href="studio.html">Studio</a>
           <a href="#about">About</a>
           <a href="#contact">Contact</a>
         </nav>
         <div class="account-links">
-          <a href="#">Sign in</a>
-          <a class="bag" href="#"><i></i> Bag (2)</a>
+          <a class="book-link" href="studio.html#booking">Book a visit</a>
+          <button class="bag bag-open" type="button"><i></i> Bag (<span class="bag-count">0</span>)</button>
         </div>
       </div>
       <div class="headline">
@@ -38,11 +51,11 @@
       <section class="hero">
         <div class="hero-copy">
           <p class="intro">Handmade ceramics, dried botanicals and warm citrus tones — curated<br class="wide-only"> pieces that bring the slow glow of a late afternoon into every room.</p>
-          <p class="eyebrow season">New season · Autumn edit 2026</p>
+          <p class="eyebrow season"><span class="greeting">Good afternoon</span> · Autumn edit 2026</p>
           <h2>Our signature collection</h2>
-          <div class="rating"><span class="rating-dots">● ● ●</span><span>3 finishes</span></div>
+          <div class="rating finish-picker"><button type="button" class="finish-dot selected" data-finish="Amber" aria-label="Amber finish"></button><button type="button" class="finish-dot" data-finish="Peach" aria-label="Peach finish"></button><button type="button" class="finish-dot" data-finish="Chalk" aria-label="Chalk finish"></button><span class="finish-label">Amber glaze · 3 finishes</span></div>
           <p class="description">Each vessel is thrown by hand in small batches, glazed in soft mineral whites and peach clay. Pair them with seasonal stems for an effortless still life.</p>
-          <a class="button" href="#shop">Shop now</a>
+          <a class="button" href="shop.html">Shop now</a>
         </div>
         <div class="hero-art still-life" aria-hidden="true">
           <div class="stem-plant hero-plant">
@@ -63,14 +76,14 @@
 
       <section class="proof-row" aria-label="Customer note">
         <div class="stats">
-          <div><strong>12k+</strong><span>Happy homes</span></div>
-          <div><strong>340</strong><span>Handmade pieces</span></div>
+          <div><strong data-count="12000" data-suffix="+">0</strong><span>Happy homes</span></div>
+          <div><strong data-count="340">0</strong><span>Handmade pieces</span></div>
         </div>
         <blockquote>
           <span class="quote-mark">“</span>
-          <p>“The peach vase changed the whole mood of our living room. It feels like<br class="wide-only"> golden hour all day long.”</p>
-          <cite>— Amara L., Colombo</cite>
-          <div class="quote-controls"><span>‹</span><b>›</b></div>
+          <p class="testimonial-text">“The peach vase changed the whole mood of our living room. It feels like<br class="wide-only"> golden hour all day long.”</p>
+          <cite class="testimonial-author">— Amara L., Colombo</cite>
+          <div class="quote-controls"><button type="button" data-testimonial="prev" aria-label="Previous testimonial">‹</button><button type="button" data-testimonial="next" aria-label="Next testimonial">›</button></div><div class="testimonial-dots" aria-label="Choose testimonial"></div>
         </blockquote>
       </section>
 
@@ -84,20 +97,20 @@
           </div>
         </div>
         <div class="ritual-tile">
-          <p class="eyebrow">Small rituals</p>
-          <p class="ritual-subtitle">Tableware, candles and trinket dishes for slow mornings.</p>
+          <p class="eyebrow collection-title">Small rituals</p>
+          <p class="ritual-subtitle collection-copy">Tableware, candles and trinket dishes for slow mornings.</p>
           <div class="mini-collection">
             <div class="mini-object cup"></div>
             <div class="mini-object dish"></div>
             <div class="mini-object candle"></div>
             <span>Cup</span><span>Dish</span><span>Candle</span>
           </div>
-          <div class="slide-dots"><i></i><i></i><i></i></div>
+          <a class="collection-shop-link" href="shop.html?cat=tableware">Explore collection</a><div class="slide-dots"><button class="selected" type="button" aria-label="Small rituals"></button><button type="button" aria-label="Quiet botanicals"></button><button type="button" aria-label="Glow and scent"></button></div>
         </div>
         <div class="fresh-tile">
           <p class="eyebrow">Fresh picks</p>
-          <div class="hero-orange"></div>
-          <div class="fresh-controls"><i>‹</i><b>›</b></div>
+          <div class="hero-orange"></div><span class="fresh-name">Valencia</span>
+          <div class="fresh-controls"><button type="button" data-fresh="prev" aria-label="Previous fresh pick">‹</button><button type="button" data-fresh="next" aria-label="Next fresh pick">›</button></div>
         </div>
       </section>
 
@@ -119,7 +132,7 @@
       </section>
 
       <section class="product-showcase" id="shop">
-        <div class="showcase-art" aria-hidden="true">
+        <div class="showcase-art">
           <span class="new-label">New</span>
           <span class="price-label">$32</span>
           <div class="fruit-bowl">
@@ -130,16 +143,18 @@
           <div class="bud-vase">
             <i class="dried-stem"></i><i class="leaf leaf-one"></i><i class="leaf leaf-two"></i>
           </div>
+          <button class="bowl-add" type="button">+ Add the bowl</button>
         </div>
         <article class="product-card">
           <div class="product-info">
             <p class="eyebrow">Studio pick <span>✦ 4.9</span></p>
             <h2>Amber bud vase</h2>
-            <div class="vase-swatch" aria-hidden="true"><i></i></div>
+            <div class="vase-swatch" data-finish="Amber" aria-hidden="true"><i></i></div>
+            <span class="finish-current">Finish: Amber</span>
             <p>Hand-glazed stoneware, 14cm. Perfect for a single stem or dried grass.</p>
             <div class="product-actions"><a href="#">Details</a><a href="#">Add — $48</a></div>
           </div>
-          <div class="swatches" aria-label="Available colours"><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="swatches" aria-label="Available colours"><i class="selected"></i><i></i><i></i><i></i><i></i></div>
         </article>
       </section>
 
@@ -148,20 +163,22 @@
           <p class="eyebrow">The Citra journal</p>
           <h2>Designing for<br>stillness</h2>
           <p>Our journal explores the small details that make a home feel restful — natural light, honest materials and the colour of ripe fruit.</p>
-          <a href="#journal">Read the journal <span>Styling guide</span></a>
+          <a class="read-more" href="#journal">Read the journal <span>Styling guide</span></a>
         </article>
         <article class="journal-story">
           <p class="eyebrow">Journal · 05 min</p>
           <h2>Five ways to style <span>citrus tones</span></h2>
           <p>Warm oranges pair beautifully with chalky whites and soft greys. Start with one hero object and build around it.</p>
-          <strong>Inside</strong>
+          <strong>Inside · <span class="reading-time">05 min</span></strong>
           <ul><li>Choosing a focal piece</li><li>Layering texture with dried stems</li><li>Balancing warm and cool</li></ul>
+          <ul class="extra-tips" hidden><li>Using negative space</li><li>Repeating natural shapes</li></ul>
         </article>
         <aside class="shop-look">
           <p class="eyebrow">Shop the look</p>
           <div class="look-card">
             <div><small>Morning set</small><b>$96</b></div>
             <div class="look-objects"><i class="look-vase"></i><i class="look-orange"></i><i class="look-slice"></i></div>
+            <button class="add-set" type="button">Add set to bag</button>
           </div>
         </aside>
       </section>
@@ -171,18 +188,19 @@
           <p class="eyebrow">Visit our studio</p>
           <p class="hours">Open Thu–Sun · 10am – 6pm</p>
           <p>Come by for tea, browse seconds at studio prices, or book a private pottery session for two.</p>
-          <a class="button" href="#studio">Book a visit</a>
+          <a class="button" href="studio.html#booking">Book a visit</a>
         </div>
         <div class="newsletter" id="contact">
           <div>
             <p class="eyebrow">The Citra letter</p>
             <h2>Seasonal notes, once a month</h2>
             <p>New collections, studio stories and 10% off your first order.</p>
-            <form action="#" method="get">
+            <form class="newsletter-form" novalidate>
               <label class="visually-hidden" for="email">Your email</label>
               <input id="email" type="email" placeholder="Your email">
               <button type="submit">Join</button>
             </form>
+            <p class="newsletter-message" aria-live="polite"></p>
           </div>
           <div class="newsletter-sprig" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
         </div>
@@ -190,9 +208,13 @@
     </main>
 
     <footer class="site-footer">
-      <span>© 2026 Citra &amp; Co. — handmade with warmth</span>
-      <nav aria-label="Social and legal links"><a href="#">Instagram</a><a href="#">Pinterest</a><a href="#">Privacy</a></nav>
+      <span>© <span class="current-year">2026</span> Citra &amp; Co. — handmade with warmth</span>
+      <nav aria-label="Social and legal links"><a href="shop.html">Shop</a><a href="studio.html">Studio</a><a href="#">Instagram</a><a href="#">Privacy</a></nav>
     </footer>
   </div>
+  <div class="drawer-backdrop" hidden></div>
+  <aside class="bag-drawer" aria-label="Shopping bag" aria-hidden="true"><div class="drawer-heading"><h2>Your bag <span class="bag-count">0</span></h2><button class="bag-close" type="button" aria-label="Close bag">×</button></div><p class="shipping-copy">Add <span class="shipping-remaining">$80</span> for free shipping</p><div class="shipping-track"><span></span></div><div class="bag-items"></div><div class="drawer-total">Subtotal <strong>$0</strong></div><button class="checkout-button" type="button">Checkout</button></aside>
+  <div class="toast-region" aria-live="polite"></div>
+  <button class="back-to-top" type="button" aria-label="Back to top">↑</button>
 </body>
 </html>
