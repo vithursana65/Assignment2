@@ -2156,3 +2156,12 @@ mark { color: inherit; background: #ffe0b8; }.empty-state { padding: 50px 10px; 
 .category-button { padding:9px 12px;font-size:9px; }
 .art-cup .product-garnish,.art-tin .product-garnish { height:30px;clip-path:none;border-radius:0 0 50% 50%; }
 @media(max-width:700px) { .product-art { min-height:190px; } }
+@media (max-width:700px) {
+  .topbar { position:relative; }
+  .account-links { order:2; margin-left:auto; }
+  .menu-toggle { order:3; margin-left:0; }
+  .main-nav { position:static; order:4; display:none; width:100%; flex:0 0 100%; flex-direction:column; align-items:stretch; justify-content:flex-start; gap:0; margin:0; padding:10px 5%; border-top:1px solid #efede9; background:#f6f7f7; box-shadow:none; }
+  .main-nav.menu-open { display:flex; }
+  .main-nav a { padding:10px 0; border-bottom:1px solid #ebecea; font-size:9px; }
+  .main-nav a:last-child { border-bottom:0; }
+}

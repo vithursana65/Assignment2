@@ -134,7 +134,7 @@
         name: "Morning set",
         price: 96,
         category: "sets",
-        rating: 5.0,
+        rating: 5,
         badge: "Save 15%",
         description: "Two morning cups, a trinket dish and a candle — the full slow-morning ritual.",
         size: "3 pieces",
@@ -226,17 +226,29 @@
         if (event.key === "Escape") {
             closeBag();
             document.dispatchEvent(new CustomEvent("close-quick-view"));
+            const openMenu = document.querySelector('.menu-toggle[aria-expanded="true"]');
+            openMenu?.click();
         }
     });
     renderBag();
     document.querySelectorAll(".current-year").forEach(el => el.textContent = (new Date).getFullYear());
     const menu = document.querySelector(".menu-toggle"), nav = document.querySelector(".main-nav");
-    if (menu && nav) menu.addEventListener("click", () => {
-        const expanded = menu.getAttribute("aria-expanded") === "true";
-        menu.setAttribute("aria-expanded", String(!expanded));
-        menu.textContent = expanded ? "☰" : "×";
-        nav.classList.toggle("menu-open", !expanded);
-    });
+    if (menu && nav) {
+        const setMenuOpen = isOpen => {
+            menu.setAttribute("aria-expanded", String(isOpen));
+            menu.setAttribute("aria-label", isOpen ? "Close menu" : "Open menu");
+            menu.textContent = isOpen ? "×" : "☰";
+            nav.classList.toggle("menu-open", isOpen);
+        };
+        menu.addEventListener("click", () => {
+            setMenuOpen(menu.getAttribute("aria-expanded") !== "true");
+        });
+        nav.addEventListener("click", event => {
+            if (event.target.closest("a") && matchMedia("(max-width: 700px)").matches) {
+                setMenuOpen(false);
+            }
+        });
+    }
     const backTop = document.querySelector(".back-to-top");
     if (backTop) {
         addEventListener("scroll", () => backTop.classList.toggle("visible", scrollY > 400));
