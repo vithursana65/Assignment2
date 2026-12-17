@@ -38,8 +38,8 @@
             errors.set(field, message);
             valid = false;
         };
-        if (!/^[\p{L}][\p{L} '\-]{1,}$/u.test(nameField.value.trim())) setError(nameField, "Please enter a name with at least 2 letters.");
-        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailField.value.trim())) setError(emailField, "Please enter a valid email address.");
+        if (!/^[\p{L}][\p{L} '\-]{1,}$/u.test(nameField.value.trim())) setError(nameField, "Name looks too short.");
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailField.value.trim())) setError(emailField, "That email address doesn’t look right.");
         const digits = phoneField.value.replace(/\D/g, "");
         if (phoneField.value.trim() && (digits.length < 9 || digits.length > 15)) setError(phoneField, "Phone must contain 9–15 digits.");
         if (!prices.hasOwnProperty(expField.value)) setError(expField, "Please choose an experience.");
@@ -47,14 +47,14 @@
         if (!Number.isInteger(guests) || guests < 1 || guests > 6) setError(guestField, "Choose between 1 and 6 guests."); else if (expField.value === "Pottery for two" && guests !== 2) setError(guestField, "Pottery sessions are for exactly 2 people.");
         if (!dateField.value) setError(dateField, "Please choose a date."); else {
             const chosen = new Date(`${dateField.value}T12:00:00`);
-            if (dateField.value < isoToday) setError(dateField, "Please choose a date that is not in the past."); else if (![ 0, 4, 5, 6 ].includes(chosen.getDay())) setError(dateField, "We’re closed Monday to Wednesday — choose Thursday to Sunday."); else if (dateField.value === isoToday && timeField.value) {
+            if (dateField.value < isoToday) setError(dateField, "Please choose a date that is not in the past."); else if (![ 0, 4, 5, 6 ].includes(chosen.getDay())) setError(dateField, `We’re closed on ${["Sundays", "Mondays", "Tuesdays", "Wednesdays", "Thursdays", "Fridays", "Saturdays"][chosen.getDay()]} — choose Thu to Sun.`); else if (dateField.value === isoToday && timeField.value) {
                 const [hourPart, minutePart] = timeTo24(timeField.value);
                 if (hourPart * 60 + minutePart <= minutes) setError(timeField, "That time has already passed today.");
             }
             const bookings = read("citra-bookings", []);
             if (bookings.some(item => item.date === dateField.value)) setError(dateField, "You already have a booking on this day.");
         }
-        if (!timeField.value) setError(timeField, "Please choose a time.");
+        if (!timeField.value) setError(timeField, "Please pick a time.");
         for (const [field, message] of errors) {
             const wrapper = field.closest(".field");
             wrapper.querySelector(".field-error").textContent = message;
@@ -97,6 +97,9 @@
         if (!validate()) {
             const first = form.querySelector(".invalid");
             first?.focus();
+            window.dispatchEvent(new CustomEvent("citra-toast", {
+                detail: "Please fix the highlighted fields."
+            }));
             return;
         }
         const experience = expField.value, guests = Number(guestField.value), booking = {

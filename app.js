@@ -162,10 +162,11 @@
         bag = read(bagKey, []);
         document.querySelectorAll(".bag-count").forEach(el => el.textContent = countBag());
         const items = document.querySelector(".bag-items"), subtotal = bag.reduce((n, item) => n + item.price * item.quantity, 0);
-        if (items) items.innerHTML = bag.length ? bag.map(item => `<article class="bag-item"><div class="bag-thumb ${item.art || "art-amber"}"></div><div class="bag-item-copy"><strong>${item.name}</strong><span>$${item.price}</span><div class="bag-quantity"><button data-bag="minus" data-id="${item.id}" aria-label="Decrease ${item.name}">−</button><span>${item.quantity}</span><button data-bag="plus" data-id="${item.id}" aria-label="Increase ${item.name}">+</button><button data-bag="remove" data-id="${item.id}">Remove</button></div></div></article>`).join("") : '<p class="bag-empty">Your bag is waiting for something lovely.</p>';
+        if (items) items.innerHTML = bag.length ? bag.map(item => `<article class="bag-item"><div class="bag-thumb product-art ${item.art || "art-amber"}"><div class="product-illustration" aria-hidden="true"><span class="product-shadow"></span><span class="product-stems"><i><b></b><b></b></i><i><b></b><b></b></i><i><b></b><b></b></i></span><span class="product-vessel"></span><span class="product-fruits"><i></i><i></i><i></i><i></i></span><span class="product-garnish"></span></div></div><div class="bag-item-copy"><div class="bag-item-title"><strong>${item.name}</strong><button data-bag="remove" data-id="${item.id}" aria-label="Remove ${item.name}">×</button></div><span class="bag-item-category">${item.category || ""}</span><div class="bag-item-footer"><div class="bag-quantity"><button data-bag="minus" data-id="${item.id}" aria-label="Decrease ${item.name}">−</button><span>${item.quantity}</span><button data-bag="plus" data-id="${item.id}" aria-label="Increase ${item.name}">+</button></div><strong class="bag-line-total">$${item.price * item.quantity}</strong></div></div></article>`).join("") : '<p class="bag-empty">Your bag is waiting for something lovely.</p>';
         const total = document.querySelector(".drawer-total strong");
         if (total) total.textContent = `$${subtotal}`;
-        document.querySelectorAll(".shipping-remaining").forEach(el => el.textContent = `$${Math.max(0, 80 - subtotal)}`);
+        const shippingCopy = document.querySelector(".shipping-copy");
+        if (shippingCopy) shippingCopy.innerHTML = subtotal >= 80 ? "<strong>Yay!</strong> Your order ships free." : `Add <strong>$${80 - subtotal}</strong> for free shipping.`;
         const track = document.querySelector(".shipping-track span");
         if (track) track.style.width = `${Math.min(100, subtotal / 80 * 100)}%`;
     }
