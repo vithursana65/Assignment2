@@ -76,7 +76,7 @@
     [ expField, guestField ].forEach(field => field.addEventListener("input", updateTotal));
     [ nameField, emailField, phoneField, expField, guestField, dateField, timeField ].forEach(field => field.addEventListener("blur", validate));
     expField.addEventListener("change", () => {
-        guestField.value = expField.value === "Pottery for two" ? 2 : 1;
+        guestField.value = expField.value === "Pottery for two" ? 2 : "";
         updateTotal();
     });
     dateField.addEventListener("change", () => {
@@ -117,7 +117,6 @@
         list.push(booking);
         save("citra-bookings", list);
         form.reset();
-        guestField.value = 1;
         document.querySelector(".char-count").textContent = "0 / 300";
         updateTotal();
         form.querySelectorAll(".field-error").forEach(el => el.textContent = "");
@@ -149,7 +148,7 @@
     });
     document.querySelectorAll(".experience-card").forEach(card => card.addEventListener("click", () => {
         expField.value = card.dataset.experience;
-        guestField.value = expField.value === "Pottery for two" ? 2 : 1;
+        guestField.value = expField.value === "Pottery for two" ? 2 : "";
         updateTotal();
         document.querySelectorAll(".experience-card").forEach(item => item.classList.toggle("selected", item === card));
         document.querySelector("#booking").scrollIntoView({
