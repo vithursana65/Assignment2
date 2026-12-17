@@ -4,7 +4,7 @@
   --ink: #292825;
   --muted: #89847e;
   --orange: #f39443;
-  --deep-orange: #e98232;
+  --deep-orange: #f98124;
   --peach: #e8ba91;
   --cream: #f4f2ee;
   --sage: #eaf1ee;
@@ -2174,7 +2174,7 @@ mark { color: inherit; background: #ffe0b8; }.empty-state { padding: 50px 10px; 
 .drawer-heading h2 span { color:var(--deep-orange); }
 .shipping-copy { padding:0 0 10px;border-bottom:1px solid var(--line); }
 .shipping-copy strong { color:var(--deep-orange);font-weight:600; }
-.bag-item { align-items:flex-start;gap:14px;padding:14px 0; }
+.bag-item { align-items:flex-start;gap:14px;padding:20px 0 23px; }
 .bag-thumb.product-art { position:relative;width:64px;height:64px;min-height:64px;flex:0 0 64px;border-radius:3px;background:#eaf0f2; }
 .bag-thumb .product-illustration { inset:0;transform:scale(.48);transform-origin:center center; }
 .bag-item-copy { flex:1;min-width:0;gap:4px; }
@@ -2197,6 +2197,7 @@ mark { color: inherit; background: #ffe0b8; }.empty-state { padding: 50px 10px; 
 .toast-region { right:auto;left:50%;width:min(384px,92vw);transform:translateX(-50%); }
 .back-to-top { right:24px;bottom:24px;width:44px;height:44px; }
 @media(max-width:700px) {
+  .headline h1 span { color:#ff8024; }
   .brand { gap:0; }
   .brand-mark { width:64px;height:44px; }
   .brand-name { display:none; }
@@ -2207,11 +2208,11 @@ mark { color: inherit; background: #ffe0b8; }.empty-state { padding: 50px 10px; 
   .main-nav { width:100vw;flex-basis:100vw;margin:11px -4.5vw 0;padding:18px 24px 10px; }
   .main-nav a { border-bottom:0; }
   .headline { padding-top:0;padding-bottom:26px; }
-  .hero { min-height:435px;padding-top:47px; }
+  .hero { min-height:435px;padding:47px 4.8% 32px; }
   .hero-art { display:none; }
   .season { margin:19px 0 40px; }
   .finish-picker { margin-bottom:28px; }
-  .hero-copy .button { margin-top:39px; }
+  .hero-copy .button { width:135px;min-height:41px;margin-top:39px;font-size:10px; }
 }
 .bag-drawer { width:min(384px,92vw); }
 .bag-item-copy { display:flex;flex-direction:column;flex:1 1 0;min-width:0; }
@@ -2222,3 +2223,77 @@ mark { color: inherit; background: #ffe0b8; }.empty-state { padding: 50px 10px; 
 .bag-quantity button[data-bag="plus"] { margin-left:0;color:inherit;font-size:12px;text-decoration:none; }
 .bag-line-total { flex:0 0 auto;margin-left:auto;white-space:nowrap; }
 .booking-sprig { top:38%;right:17%;bottom:auto;height:145px;opacity:.75; }
+@media (min-width:701px) {
+  .quick-view { height:380px; }
+  .quick-view .quick-image { min-height:380px; }
+  .quick-content { padding:31px 32px 25px; }
+  .quick-close { top:12px;right:12px;width:36px;height:36px; }
+  .quick-content h2 { margin-top:7px;margin-bottom:12px; }
+  .quick-description { margin-top:22px; }
+  .quick-meta { margin-top:24px;margin-bottom:35px; }
+  .quick-meta span { padding:13px 10px;font-size:9px; }
+  .quick-meta b { font-size:11px; }
+  .art-moon .product-vessel { width:96px;height:96px; }
+  .booking-section { grid-template-columns:1.17fr .83fr; }
+  .page-frame { width:calc(100% - 60px);max-width:1600px;margin:38px 30px 40px; }
+  .topbar { min-height:92px; }
+  .topbar,.headline,.hero,.section-pad,.faq-section,.site-footer { padding-left:4.35%;padding-right:4.35%; }
+  .headline { min-height:164px;align-items:flex-end;padding-bottom:26px; }
+  .headline h1 span,.page-title span { color:#ff8024; }
+  .page-title { font-size:clamp(26px,3vw,44px); }
+  .hero { min-height:clamp(340px,32vw,510px);padding-top:clamp(45px,4.2vw,72px); }
+  .proof-row { min-height:clamp(105px,12vw,150px); }
+  .feature-grid { min-height:clamp(250px,25vw,370px); }
+  .service-row { min-height:clamp(205px,20vw,290px); }
+  .shop-hero { min-height:340px;align-items:flex-start;padding:48px 4.35% 35px; }
+  .shop-hero .page-title { margin-top:16px; }
+  .shop-hero>div:first-child { max-width:400px; }
+  .shop-hero .page-title { margin-bottom:22px; }
+  .shipping-note { margin-top:28px; }
+  .shop-hero-art { right:4.1%; }
+  .shop-hero-art .round-vase { transform:translateY(-14px); }
+  .shop-hero-art .hero-jar { transform:translate(12px,0); }
+  .shop-hero-art>.orange { transform:translate(-25px,-19px); }
+  .shop-citrus-slice { width:82px;height:82px;transform:translate(16px,-3px); }
+  .catalogue { padding-bottom:40px; }
+  .price-row { margin-bottom:15px; }
+  .product-grid { gap:24px;margin-top:53px; }
+  .product-art { min-height:193px; }
+  .catalog-info { min-height:187px;padding:20px; }
+  .catalog-info h2 { font-size:17px; }
+  .catalog-info>p { min-height:42px;font-size:11px; }
+  .shop-cta { min-height:264px;grid-template-columns:2fr 1fr; }
+  .shop-cta-copy { padding-left:6.8%; }
+  .shop-cta-art .hero-orange { width:110px; }
+  .studio-hero { min-height:472px;align-items:flex-start;padding:48px 5.5% 35px 4.35%; }
+  .studio-hero>div:first-child { max-width:540px; }
+  .studio-hero>div:first-child>p:not(.eyebrow) { max-width:400px; }
+  .studio-hero .page-title { margin:18px 0 18px;font-size:clamp(26px,3.15vw,42px); }
+  .studio-hero .button { min-width:156px;min-height:43px;margin-top:41px;padding:0 24px;font-size:10px; }
+  .studio-hero .button-light { min-width:143px;margin-left:12px; }
+  .hours-card { width:min(452px,46%);padding:33px 24px; }
+  .open-status { padding:6px 12px;border-radius:20px;background:#fff5ec; }
+  .open-status.is-open { background:#edf4ee; }
+  .hours-list>div.today span::after { content:"TODAY";margin-left:8px;padding:3px 6px;color:#c75213;background:#fff0e4;font-size:8px;letter-spacing:.5px; }
+  .hours-list>div { padding:9px 0;font-size:11px; }
+  .experience-section { min-height:362px;padding-top:60px;padding-bottom:58px; }
+  .experience-section .section-heading { margin-bottom:32px; }
+  .experience-section .eyebrow { font-size:15px;letter-spacing:2px; }
+  .experience-section .eyebrow span { color:#ff8024; }
+  .experience-grid { gap:20px; }
+  .experience-card { min-height:190px;padding:24px; }
+  .experience-card small { font-size:9px; }
+  .experience-card h3 { margin:10px 0;font-size:20px; }
+  .experience-card p { font-size:12px; }
+  .experience-card b { font-size:11px; }
+  .experience-card.featured { border-color:var(--orange);box-shadow:0 8px 20px #c887501c; }
+  .booking-section { min-height:772px; }
+  .booking-form-panel { padding:42px 7.8%; }
+  .saved-bookings { padding-top:49px; }
+  .booking-empty { display:grid;min-height:80px;place-items:center;margin-top:26px;padding:8px;border:1px dashed #dfe3e6;border-radius:5px; }
+  .booking-sprig { top:30%; }
+  .faq-section { min-height:516px;padding-top:54px;padding-bottom:54px; }
+}
+@media (min-width:1601px) {
+  .page-frame { width:min(calc(100% - 60px),1600px);margin:40px auto; }
+}
