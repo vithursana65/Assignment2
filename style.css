@@ -2200,9 +2200,18 @@ mark { color: inherit; background: #ffe0b8; }.empty-state { padding: 50px 10px; 
   .brand { gap:0; }
   .brand-mark { width:64px;height:44px; }
   .brand-name { display:none; }
-  .account-links .bag { padding:8px 12px; }
-  .main-nav { padding:10px 24px; }
+  .topbar { min-height:90px;padding:23px 4.5%; }
+  .account-links { gap:16px; }
+  .account-links .bag { width:114px;padding:8px 12px; }
+  .menu-toggle { width:36px;height:36px;border:1px solid var(--line);font-size:14px; }
+  .main-nav { width:100vw;flex-basis:100vw;margin:11px -4.5vw 0;padding:18px 24px 10px; }
   .main-nav a { border-bottom:0; }
+  .headline { padding-top:0;padding-bottom:26px; }
+  .hero { min-height:435px;padding-top:47px; }
+  .hero-art { display:none; }
+  .season { margin:19px 0 40px; }
+  .finish-picker { margin-bottom:28px; }
+  .hero-copy .button { margin-top:39px; }
 }
 .bag-drawer { width:min(384px,92vw); }
 .bag-item-copy { display:flex;flex-direction:column;flex:1 1 0;min-width:0; }
